@@ -1,0 +1,92 @@
+<div class="group_timeline">
+  <strong class="screen_out">영상 타임라인</strong>
+
+  <div class="area_timeline">
+    <div class="wall" *ngIf="timelineConfig().hasWall"></div>
+
+    <div class="timeline_container" #timelineContainer>
+      <timeline-header
+        [baseCoordinatesX]="baseCoordinatesX()"
+        [sidePadding]="sidePadding()"
+        [duration]="videoState.duration()"
+        [pixelPerSecond]="videoState.pixelPerSecond()"
+        [headerWidth]="timelineConfig().header.width"
+        [headerHeight]="timelineConfig().header.height"
+      ></timeline-header>
+
+      @if (labelConfig().useLabelRail) {
+        <timeline-label-content
+          [baseCoordinatesX]="baseCoordinatesX()"
+          [labelContents]="labelConfig().contents"
+          [sidePadding]="sidePadding()"
+          [pixelPerSecond]="videoState.pixelPerSecond()"
+          [currentSliderType]="currentSliderType()"
+          (clickLabel)="onClickLabel($event)"
+        ></timeline-label-content>
+      }
+
+      <thumbnail-rail
+        *ngIf="baseCoordinatesX() > UNINITIALIZED_BASE_COORDINATES_X"
+        [seekingVideoUrl]="videoState.seekingVideoUrl()"
+        [baseCoordinatesX]="baseCoordinatesX()"
+        [duration]="videoState.duration()"
+        [sidePadding]="sidePadding()"
+        [playableSections]="videoState.playableSections()"
+        [pixelPerSecond]="videoState.pixelPerSecond()"
+        [railWidth]="timelineConfig().header.width"
+        [height]="timelineConfig().thumbnailRail.height"
+        [topPadding]="timelineConfig().thumbnailRail.topPadding"
+        [preloadPixelPerSecond]="timelineConfig().thumbnailRail.preloadPixelPerSecond"
+      >
+        <slider-controller
+          [baseCoordinatesX]="baseCoordinatesX()"
+          [playableSections]="videoState.isPreviewMode() ? prevPlayableSections() : videoState.playableSections()"
+          [sidePadding]="sidePadding()"
+          [range]="timelineRange()"
+          [minPageX]="lowerBound()"
+          [videoDuration]="videoState.duration()"
+          [minPlayableSectionDuration]="videoState.minPlayableSectionDuration()"
+          [pixelPerSecond]="videoState.pixelPerSecond()"
+          [sliderPositionOffset]="sliderPositionOffset()"
+          [active]="!videoState.isPreviewMode()"
+          (playableSectionChange)="onPlayableSectionChange($event)"
+          (sliderMouseDown)="onSliderMouseDown($event)"
+          (sliderMouseUp)="onSliderMouseUp()"
+        ></slider-controller>
+      </thumbnail-rail>
+
+      <playhead
+        [hasScrollBar]="hasScrollBar()"
+        [baseCoordinatesX]="baseCoordinatesX()"
+        [currentTimeSec]="videoState.currentTimeSec()"
+        [videoDuration]="videoState.duration()"
+        [sidePadding]="sidePadding()"
+        [range]="timelineRange()"
+        [minPageX]="lowerBound()"
+        [playableSections]="videoState.playableSections()"
+        [currentSliderType]="currentSliderType()"
+        [pixelPerSecond]="videoState.pixelPerSecond()"
+        [playheadPositionOffset]="playheadPositionOffset()"
+        (playheadMouseDown)="onPlayheadMouseDown()"
+        (playheadMouseUp)="onPlayheadMouseUp()"
+        (changeCurrentTimeSec)="onUpdateCurrentTimeSec($event)"
+      ></playhead>
+
+      <timeline-scroll
+        *ngIf="hasScrollBar()"
+        [duration]="videoState.duration()"
+        [pixelPerSecond]="videoState.pixelPerSecond()"
+        [playableSections]="videoState.playableSections()"
+        [baseCoordinatesX]="baseCoordinatesX()"
+        [sidePadding]="sidePadding()"
+        [timelineContainer]="timelineContainer"
+        [timelineHeaderWidth]="timelineConfig().header.width"
+        [scrollWidth]="timelineConfig().scroll.width"
+        [borderRadius]="timelineConfig().scroll.borderRadius ?? 0"
+        (changeBaseCoordinatesX)="onBaseCoordinatesXChange($event)"
+      ></timeline-scroll>
+    </div>
+
+    <div class="wall" *ngIf="timelineConfig().hasWall"></div>
+  </div>
+</div>

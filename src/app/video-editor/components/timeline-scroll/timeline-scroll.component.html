@@ -1,0 +1,13 @@
+<div
+  [style.width.px]="timelineHeaderWidth()"
+  style="height: 8px; display: flex; align-items: center; justify-content: center"
+>
+  <canvas
+    id="timeline-scroll-canvas"
+    [style.width.px]="scrollWidth()"
+    style="height: 8px; display: block"
+    (mousemove)="onMouseMove($event)"
+    (mouseleave)="onMouseLeave()"
+    #timelineScrollCanvas
+  ></canvas>
+</div>

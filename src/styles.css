@@ -1,1 +1,898 @@
-/* You can add global styles to this file, and also import other style files */
+/* =========================================================================
+ * Replay Editor 통합 스타일 (다시보기 편집 페이지)
+ *
+ * 원본 출처:
+ *   - assets/css/reset.css           (.screen_out)
+ *   - node_modules/@kc/admin/admin.css (그리드/버튼/레이아웃)
+ *   - assets/css/live.css            (.cont_edit ... 블록, line 1485~1584)
+ *   - assets/css/video-editor.component.css
+ *   - projects/libs/modules/video-editor/components/playhead/*.css
+ *   - projects/libs/modules/video-editor/components/slider/*.css
+ *   - projects/libs/modules/video-editor/components/timeline-label-content/*.css
+ *   - projects/libs/modules/video-editor/components/toast-guide/*.css
+ *
+ * 주의: 원본의 `.cont_edit` 셀렉터는 페이지 wrapper 클래스. 새 레포에서는
+ *      페이지 자체가 곧 에디터이므로 prefix 를 제거했음. 필요 시 다시 wrapping.
+ *
+ * 구조:
+ *   섹션 0  — 프레임워크 베이스 (reset / @kc/admin 발췌)
+ *   섹션 1  — 페이지 레이아웃
+ *   섹션 2  — preview-video
+ *   섹션 3  — time-display + 자르기 버튼
+ *   섹션 4  — timeline 관련
+ *   섹션 5  — toast-guide
+ *   섹션 6  — confirm 팝업 본문
+ * ========================================================================= */
+
+/* -------------------------------------------------------------------------
+ * 0-A) 프레임워크 베이스 — 접근성 / 레이아웃 / 그리드 / 버튼
+ *      (출처: @kc/admin/admin.css, assets/css/reset.css)
+ * ------------------------------------------------------------------------- */
+
+/* 접근성 (screen reader only) */
+.screen_out {
+  overflow: hidden;
+  position: absolute;
+  width: 0;
+  height: 0;
+  line-height: 0;
+  text-indent: -9999px;
+}
+
+/* 페이지 외곽 컨테이너 */
+.content-service {
+  position: relative;
+  width: 100%;
+  min-width: 1260px;
+  max-width: 1500px;
+  min-height: 705px;
+  margin: 0 auto;
+  padding: 96px 30px 159px;
+  box-sizing: border-box;
+}
+.content-service:only-child {
+  padding-bottom: 80px;
+}
+.content-type2 .content-article {
+  overflow: hidden;
+}
+.cont-section {
+  padding-top: 80px;
+}
+
+/* 24컬럼 그리드 (flex 기반) */
+.grid-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.grid-row [class*='col-'] {
+  font-size: 0;
+}
+.grid-row .col-1 {
+  flex: 1;
+}
+.grid-row .col-2 {
+  flex: 2;
+}
+.grid-row .col-3 {
+  flex: 3;
+}
+.grid-row .col-4 {
+  flex: 4;
+}
+.grid-row .col-5 {
+  flex: 5;
+}
+.grid-row .col-6 {
+  flex: 6;
+}
+.grid-row .col-7 {
+  flex: 7;
+}
+.grid-row .col-8 {
+  flex: 8;
+}
+.grid-row .col-9 {
+  flex: 9;
+}
+.grid-row .col-10 {
+  flex: 10;
+}
+.grid-row .col-11 {
+  flex: 11;
+}
+.grid-row .col-12 {
+  flex: 12;
+}
+.grid-row .col-13 {
+  flex: 13;
+}
+.grid-row .col-14 {
+  flex: 14;
+}
+.grid-row .col-15 {
+  flex: 15;
+}
+.grid-row .col-16 {
+  flex: 16;
+}
+.grid-row .col-17 {
+  flex: 17;
+}
+.grid-row .col-18 {
+  flex: 18;
+}
+.grid-row .col-19 {
+  flex: 19;
+}
+.grid-row .col-20 {
+  flex: 20;
+}
+.grid-row .col-21 {
+  flex: 21;
+}
+.grid-row .col-22 {
+  flex: 22;
+}
+.grid-row .col-23 {
+  flex: 23;
+}
+.grid-row .col-24 {
+  flex: 1;
+}
+
+/* 정렬 헬퍼 */
+.hori-center {
+  display: inline-flex;
+  justify-content: center;
+}
+.hori-right {
+  display: inline-flex;
+  justify-content: flex-end;
+}
+.align-left {
+  text-align: left;
+}
+.align-right {
+  text-align: right;
+}
+.padding-top-zero {
+  padding-top: 0 !important;
+}
+
+/* 페이지 타이틀 */
+.tit-page {
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 29px;
+  color: #000;
+}
+.info-tit {
+  position: relative;
+  z-index: 10;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #000;
+}
+
+/* 버튼 (취소 / 등록하기) */
+a.btn-text {
+  text-decoration: none;
+}
+.btn-text {
+  display: inline-block;
+  width: 124px;
+  height: 36px;
+  margin-left: 12px;
+  vertical-align: top;
+}
+.btn-text:first-child {
+  margin-left: 0;
+}
+.btn-text .inner-btn {
+  display: flex;
+  height: 100%;
+  border: 1px solid #dcdfe4;
+  font-size: 14px;
+  color: #000;
+  background-color: #fff;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+}
+.btn-type4 .inner-btn {
+  border: 0 none;
+  color: #fff;
+  background-color: #393939;
+}
+.btn-height-large {
+  height: 54px;
+}
+.btn-height-large .inner-btn {
+  font-size: 18px;
+}
+.btn-text:disabled,
+.btn-text[aria-disabled='true'] {
+  pointer-events: none;
+}
+.btn-text:disabled .inner-btn,
+.btn-text[aria-disabled='true'] .inner-btn {
+  opacity: 0.4;
+}
+.btn-type4:disabled .inner-btn,
+.btn-type4[aria-disabled='true'] .inner-btn {
+  opacity: 0.2;
+}
+.btn-text:not([class*='btn-type']):disabled .inner-btn,
+.btn-text[aria-disabled='true']:not([class*='btn-type']) .inner-btn {
+  border-color: #e3e6ed;
+  color: #b8bac1;
+  opacity: 1;
+}
+
+/* 하단 고정 버튼 영역 */
+.wrap-btn-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-width: 1260px;
+  margin-top: auto;
+  border-top: 1px solid #dcdfe4;
+}
+.wrap-btn-bottom .inner-btn-bottom {
+  min-width: 1200px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 12px 30px;
+}
+
+/* time-display 에러 박스 */
+.box-error .inner-tf {
+  border-color: #ff5252;
+}
+
+/* 기본 reset */
+* {
+  margin: 0;
+  padding: 0;
+  font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* -------------------------------------------------------------------------
+ * 0-B) 아이콘 스프라이트
+ * ------------------------------------------------------------------------- */
+.ico_klive {
+  display: inline-block;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  background: url('https://st.kakaocdn.net/commerce_ui/assets/kakaoshoplive-admin-2022/live/ico_klive_260324.png')
+    no-repeat 0 0;
+  background-size: 1024px 1024px;
+  text-indent: -9999px;
+  vertical-align: top;
+}
+
+/* -------------------------------------------------------------------------
+ * 1) 페이지 레이아웃
+ * ------------------------------------------------------------------------- */
+#kakaoContent,
+.video_edit {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+#cMain {
+  max-width: 100%;
+  padding-top: 44px;
+}
+
+#cEtc {
+  margin-top: auto;
+}
+
+#cEtc .wrap-btn-bottom {
+  border-top: 1px solid #dcdfe4;
+}
+
+.wrap-btn-bottom .inner-btn-bottom {
+  max-width: 1500px;
+}
+
+.cont-section {
+  padding-bottom: 20px;
+}
+
+.group_title {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* -------------------------------------------------------------------------
+ * 2) <preview-video> 영역
+ * ------------------------------------------------------------------------- */
+.group_player {
+  position: relative;
+  width: 283px;
+  height: 502px;
+  margin: 30px auto 0;
+}
+
+.group_player .area_player {
+  display: flex;
+  align-items: center;
+  height: 502px;
+  background-color: #131415;
+}
+
+.group_player .video_control {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+.group_player .video_control:before {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 140px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.62) 100%);
+  content: '';
+}
+
+.group_player .area_control {
+  display: flex;
+  position: relative;
+  padding: 0 16px;
+}
+
+.group_player .btn_play {
+  margin-right: 12px;
+}
+.group_player .btn_back {
+  margin-right: 16px;
+}
+.group_player .btn_mute {
+  margin-left: auto;
+}
+
+.group_player [class*='btn_'] .ico_klive {
+  width: 24px;
+  height: 24px;
+}
+
+.group_player .ico_play {
+  background-position: 0 0;
+}
+.group_player .ico_back {
+  background-position: -30px 0;
+}
+.group_player .ico_forward {
+  background-position: -30px -30px;
+}
+.group_player .ico_mute {
+  background-position: -60px 0;
+}
+.group_player .btn_play.on .ico_play {
+  background-position: 0 -30px;
+}
+.group_player .btn_mute.on .ico_mute {
+  background-position: -60px -30px;
+}
+
+.group_player .area_seeking {
+  position: relative;
+  padding: 16px 19px 20px;
+}
+
+.group_player .seeking_bar {
+  position: relative;
+  height: 3px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+}
+
+.group_player .bar_seeking {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-width: 0;
+  max-width: 100%;
+  height: 100%;
+  background-color: #fff;
+  border-radius: 2px;
+}
+
+.group_player .point_current {
+  position: absolute;
+  right: -8px;
+  top: -7px;
+  width: 17px;
+  height: 17px;
+  border-radius: 17px;
+  background-color: #fff;
+  box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+/* -------------------------------------------------------------------------
+ * 3) <time-display> + 자르기 버튼 (.btn_clip)
+ * ------------------------------------------------------------------------- */
+.group_time {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 0;
+}
+
+.group_time.hori-center {
+  justify-content: center;
+}
+
+.group_time .time_control {
+  display: flex;
+  align-items: center;
+}
+
+.group_time .time_current {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 9px 0 17px;
+  border: 1px solid #dcdfe4;
+  border-radius: 2px;
+}
+
+.group_time .tf_time {
+  width: 23px;
+  min-width: 0;
+  height: 34px;
+  border: 0 none;
+  font-size: 16px;
+  font-family: 'HelveticaNeue', 'Helvetica', Arial, sans-serif;
+  outline: none;
+  -moz-appearance: textfield;
+  -webkit-appearance: textfield;
+  appearance: textfield;
+}
+
+.group_time .tf_time::-webkit-input-placeholder {
+  color: #ddd;
+}
+.group_time .tf_time::-moz-placeholder {
+  color: #ddd;
+  opacity: 1;
+}
+.group_time .tf_time:-ms-input-placeholder {
+  color: #ddd;
+}
+.group_time .tf_time::-webkit-outer-spin-button,
+.group_time .tf_time::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.group_time .txt_colon {
+  padding-right: 4px;
+  font-size: 16px;
+  font-family: 'HelveticaNeue', 'Helvetica', Arial, sans-serif;
+}
+
+.group_time .time_total {
+  padding-left: 12px;
+  font-size: 16px;
+  font-family: 'HelveticaNeue', 'Helvetica', Arial, sans-serif;
+  color: #666;
+}
+
+.group_time .txt_slash {
+  padding-right: 10px;
+}
+
+.group_time .btn_clip {
+  height: 36px;
+  padding: 0 29px;
+  border: 1px solid #dcdfe4;
+  font-size: 15px;
+  line-height: 36px;
+}
+
+.group_time .btn_clip .ico_clip {
+  width: 18px;
+  height: 18px;
+  margin: 8px 8px 0 0;
+  background-position: -90px 0;
+}
+
+/* -------------------------------------------------------------------------
+ * 4) <lib-timeline> + 내부 컴포넌트들
+ * ------------------------------------------------------------------------- */
+.group_timeline {
+  position: relative;
+  height: 166px;
+  margin: 0 -30px;
+}
+
+.group_timeline .area_timeline {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+
+.wall {
+  flex-grow: 1;
+  flex-basis: 50px;
+  height: 100%;
+  z-index: 999;
+  background-color: #fff;
+}
+
+.timeline_container {
+  position: relative;
+  width: 1200px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1px;
+}
+
+.timeline_container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1px solid #cdcdcd;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* --- Playhead (현재 재생 위치 바) --- */
+.bar_current {
+  cursor: auto;
+  will-change: left;
+}
+
+.group_timeline .bar_current {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 10;
+  margin-left: -6px;
+  cursor:
+    url('https://st.kakaocdn.net/commerce_ui/assets/kakaoshoplive-admin-2022/live/cursor_current.svg')
+      12 12,
+    auto;
+}
+
+.group_timeline .bar_current .ico_current {
+  width: 13px;
+  height: 16px;
+  background-position: -90px -20px;
+}
+
+.group_timeline .bar_current:after {
+  position: absolute;
+  left: 6px;
+  width: 1px;
+  height: 100%;
+  background-color: #ff5252;
+  content: '';
+}
+
+.time_guide {
+  position: absolute;
+  top: 37px;
+  width: 59px;
+  height: 18px;
+  background-color: #5884e0;
+  border-radius: 2px;
+  z-index: 100;
+  padding: 2px 6px;
+  box-sizing: border-box;
+}
+
+.time_guide > span {
+  user-select: none;
+  color: #fff;
+  font-family: 'Helvetica Neue', 'Arial', 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕',
+    sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14.32px;
+  text-align: left;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+/* --- Slider (재생 가능 구간 + 양쪽 핸들) --- */
+.group_timeline .area_clip {
+  position: absolute;
+  top: 64px;
+  height: 64px;
+  border: 4px solid #5884e0;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.group_timeline [class*='handle_'] {
+  position: absolute;
+  top: 0;
+  width: 14px;
+  height: 64px;
+  background-color: #5884e0;
+}
+
+.group_timeline [class*='handle_']:before {
+  position: absolute;
+  left: 6px;
+  top: 26px;
+  width: 2px;
+  height: 12px;
+  border-radius: 2px;
+  background-color: #fff;
+  content: '';
+}
+
+.group_timeline .handle_left {
+  left: 0;
+  margin: -4px 0 0 -4px;
+  border-radius: 8px 0 0 8px;
+  cursor:
+    url('https://st.kakaocdn.net/commerce_ui/assets/kakaoshoplive-admin-2022/live/cursor_right.svg')
+      11 11,
+    auto;
+}
+
+.group_timeline .handle_right {
+  right: 0;
+  margin: -4px -4px 0 0;
+  border-radius: 0 8px 8px 0;
+  cursor:
+    url('https://st.kakaocdn.net/commerce_ui/assets/kakaoshoplive-admin-2022/live/cursor_left.svg')
+      11 11,
+    auto;
+}
+
+.handle_left > .txt_time,
+.handle_right > .txt_time {
+  width: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+}
+
+/* --- Time tooltip on playhead/handles --- */
+.group_timeline .txt_time {
+  position: absolute;
+  padding: 2px 4px 1px;
+  border-radius: 2px;
+  font-size: 9px;
+  line-height: 10px;
+  color: #fff;
+  background-color: #5884e0;
+}
+
+.group_timeline .bar_current .txt_time {
+  top: 49px;
+  left: 50%;
+  background-color: #ff5252;
+  transform: translateX(-50%);
+}
+
+.group_timeline [class*='handle_'] .txt_time {
+  top: -17px;
+  left: 0;
+  background-color: #5884e0;
+}
+
+.group_timeline .handle_right .txt_time {
+  right: 0;
+  left: auto;
+}
+
+/* Playhead / slider 내부 추가 (component-scoped → 호환용) */
+.txt_time {
+  z-index: 1;
+}
+
+/* --- Timeline label content --- */
+.timeline-label-content {
+  width: 100%;
+  height: 30px;
+  padding-top: 10px;
+  box-sizing: border-box;
+}
+
+.timeline-label-content canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* -------------------------------------------------------------------------
+ * 5) <toast-guide>
+ * ------------------------------------------------------------------------- */
+.toast_guide {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 63px;
+  top: 75px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 44px;
+  background-color: rgba(0, 0, 0, 0.75);
+  animation: replayEditorFadeOut 100ms ease forwards;
+  animation-delay: 3s;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.toast_guide .desc_guide {
+  font-weight: 500;
+  font-size: 14px;
+  color: #fff;
+}
+
+.toast_guide .ico_arr {
+  width: 49px;
+  height: 19px;
+  margin-left: 12px;
+  background-position: -110px 0;
+}
+
+@keyframes replayEditorFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * 6) Confirm 팝업 본문 (.video_editor_info)
+ *    "기존 영상이 편집 영상으로 교체되며..." 안내 문구용
+ * ------------------------------------------------------------------------- */
+.video_editor_info {
+  width: 440px;
+}
+
+.video_editor_info strong {
+  font-size: 15px;
+}
+
+.video_editor_info ul {
+  padding: 0 0 15px 7px;
+}
+
+.video_editor_info ul > li {
+  color: #666 !important;
+}
+
+.video_editor_info .time_box {
+  background-color: #f4f4f4;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.video_editor_info .time_box span {
+  display: inline-block;
+  font-size: 14px;
+  width: 100%;
+}
+
+.video_editor_info .time_box .minimum_time {
+  color: #fc605d;
+}
+
+/* -------------------------------------------------------------------------
+ * 7) pw-video-editor 전용 스타일
+ * ------------------------------------------------------------------------- */
+
+/* 파일 업로드 버튼 */
+.btn-upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid #333;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background-color: #333;
+  cursor: pointer;
+}
+
+.btn-upload input[type='file'] {
+  display: none;
+}
+
+.controls_right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* 자르기 버튼 */
+.btn_split {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid #dddfe3;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #333;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.btn_split .ico_clip {
+  width: 18px;
+  height: 18px;
+  margin: 0 4px 0 0;
+  background-position: -90px 0;
+}
+
+/* 배율 버튼 그룹 */
+.pps_group {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 3px;
+  border-radius: 6px;
+  background-color: #f1f1f1;
+  box-sizing: border-box;
+}
+
+.btn_pps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 28px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #7e7e7e;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.btn_pps.on {
+  border-color: #666;
+  font-weight: 700;
+  color: #000;
+  background-color: #fff;
+}

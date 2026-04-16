@@ -1,0 +1,19 @@
+@for (playableSection of playableSections(); track playableSection.id) {
+  <slider
+    [playableSection]="playableSection"
+    [baseCoordinatesX]="baseCoordinatesX()"
+    [sidePadding]="sidePadding()"
+    [minPlayableDuration]="minPlayableSectionDuration()"
+    [range]="range()"
+    [minStartTimeSec]="getMinStartTimeSec($index)"
+    [maxEndTimeSec]="getMaxEndTimeSec($index)"
+    [minPageX]="minPageX()"
+    [videoDuration]="videoDuration()"
+    [pixelPerSecond]="pixelPerSecond()"
+    [sliderPositionOffset]="sliderPositionOffset()"
+    [active]="active()"
+    (playableSectionChange)="onChangePlayableSectionChange($event)"
+    (sliderMouseDown)="onSliderMouseDown($event)"
+    (sliderMouseUp)="onSliderMouseUp()"
+  ></slider>
+}

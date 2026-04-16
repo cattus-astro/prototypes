@@ -1,0 +1,17 @@
+@if (headPosition() >= -PLAYHEAD_WIDTH && headPosition() < range() + PLAYHEAD_WIDTH) {
+  <div
+    class="bar_current"
+    [ngStyle]="{
+      top: '-1px',
+      bottom: hasScrollBar() ? '9px' : '-1px',
+      left: headPosition() + playheadPositionOffset() + 'px',
+      cursor: cursor(),
+      'user-select': 'none',
+    }"
+    (mousedown)="onMouseDown($event)"
+    #playhead
+  >
+    <span class="ico_klive ico_current"></span>
+    <span *ngIf="isMouseDown()" class="txt_time">{{ currentTimeSec() | duration: 'hh:mm:ss' }}</span>
+  </div>
+}

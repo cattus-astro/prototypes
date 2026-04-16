@@ -1,0 +1,60 @@
+<strong class="screen_out">영상 시간 제어</strong>
+<span class="screen_out">현재 시간</span>
+
+<div class="time_current" [class.box-error]="isInvalid()" (focusout)="onFocusOut()" #inputWrapper>
+  <ng-container *ngTemplateOutlet="timeDisplay"></ng-container>
+</div>
+
+<ng-template #timeDisplay>
+  <label class="screen_out" for="currentHour">시</label>
+  <input
+    type="number"
+    id="currentHour"
+    class="tf_time"
+    accept="number"
+    placeholder="00"
+    [value]="hour()"
+    [libMaxLength]="2"
+    (focus)="onFocus($event, hour)"
+    (input)="onInput($event, hour)"
+    (blur)="onBlur($event, 'h')"
+    (click)="onClickTimeDisplay()"
+    [upperBound]="maxHour"
+    inputNumberStepper
+  />
+  <span class="txt_colon">:</span> <label class="screen_out" for="currentMinute">분</label>
+  <input
+    type="number"
+    id="currentMinute"
+    class="tf_time"
+    placeholder="00"
+    [value]="minute()"
+    [libMaxLength]="2"
+    (focus)="onFocus($event, minute)"
+    (input)="onInput($event, minute)"
+    (blur)="onBlur($event, 'm')"
+    (click)="onClickTimeDisplay()"
+    [upperBound]="maxMinute"
+    inputNumberStepper
+  />
+  <span class="txt_colon">:</span> <label class="screen_out" for="currentSecond">초</label>
+  <input
+    type="number"
+    id="currentSecond"
+    class="tf_time"
+    placeholder="00"
+    [value]="second()"
+    [libMaxLength]="2"
+    (focus)="onFocus($event, second)"
+    (input)="onInput($event, second)"
+    (blur)="onBlur($event, 's')"
+    (click)="onClickTimeDisplay()"
+    [upperBound]="maxSecond"
+    inputNumberStepper
+  />
+</ng-template>
+
+<span class="screen_out">전체 시간</span>
+<span *ngIf="durationSec() > 0" class="time_total"
+  ><span class="txt_slash">/</span>{{ durationSec() | duration: 'hh:mm:ss' }}</span
+>

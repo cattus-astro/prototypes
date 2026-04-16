@@ -1,0 +1,8 @@
+/* 타임라인 높이 보정 (라벨 30px 추가분) */
+:host ::ng-deep .group_timeline {
+  height: 196px !important;
+}
+
+:host ::ng-deep .group_timeline .area_clip {
+  top: 94px !important;
+}

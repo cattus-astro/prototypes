@@ -1,0 +1,8 @@
+.handle_left > .txt_time,
+.handle_right > .txt_time {
+  width: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+}

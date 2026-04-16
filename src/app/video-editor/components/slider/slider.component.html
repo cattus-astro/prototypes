@@ -1,0 +1,34 @@
+@if (sliderLeft() <= range() && sliderWidth() > sliderPositionOffset()) {
+  <div
+    class="area_clip"
+    [ngStyle]="{
+      left: sliderLeft() + sliderPositionOffset() + 'px',
+      width: sliderWidth() + sliderPositionOffset() + 'px',
+      opacity: active() ? 1 : 0.45,
+      backgroundColor: active() ? '' : '#5884E0',
+    }"
+  >
+    @if (active()) {
+      <div
+        *ngIf="isDisplayLeftHandle()"
+        class="handle_left"
+        id="handle-left"
+        (mousedown)="onSliderMouseDown($event, 'left')"
+      >
+        @if (currentSliderType() === 'left') {
+          <span class="txt_time">{{ playableSection().startTimeSec | duration: 'hh:mm:ss' }}</span>
+        }
+      </div>
+      <div
+        *ngIf="isDisplayRightHandle()"
+        class="handle_right"
+        id="handle-right"
+        (mousedown)="onSliderMouseDown($event, 'right')"
+      >
+        @if (currentSliderType() === 'right') {
+          <span class="txt_time">{{ playableSection().endTimeSec | duration: 'hh:mm:ss' }}</span>
+        }
+      </div>
+    }
+  </div>
+}

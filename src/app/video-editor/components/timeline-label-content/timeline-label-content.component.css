@@ -1,0 +1,12 @@
+.timeline-label-content {
+  width: 100%;
+  height: 30px;
+  padding-top: 10px;
+  box-sizing: border-box;
+}
+
+.timeline-label-content canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

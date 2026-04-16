@@ -1,0 +1,39 @@
+.bar_current {
+  cursor: auto;
+  will-change: left;
+}
+
+.time_guide {
+  position: absolute;
+  top: 37px;
+  width: 59px;
+  height: 18px;
+  background-color: #5884e0;
+  border-radius: 2px;
+  z-index: 100;
+  padding: 2px 6px;
+  box-sizing: border-box;
+}
+
+.time_guide > span {
+  user-select: none;
+  color: #fff;
+  font-family: 'Helvetica Neue', 'Arial', 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14.32px;
+  text-align: left;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+.txt_time {
+  z-index: 1;
+  width: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

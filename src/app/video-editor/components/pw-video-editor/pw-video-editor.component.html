@@ -1,0 +1,89 @@
+<div
+  class="content-service"
+  [currentTimeSec]="videoState.currentTimeSec()"
+  [playableSections]="videoState.playableSections()"
+  mediaKeyboardController
+>
+  <div class="content-article">
+    <h2 class="screen_out">라이브 영상 편집</h2>
+    <div class="cont-section padding-top-zero">
+      <div class="group_title">
+        @if (isEmpty(videoSrc())) {
+          <div class="info-tit">
+            <label class="btn-upload">
+              <span>영상 파일 선택</span>
+              <input type="file" accept="video/*" (change)="onFileSelected($event)" />
+            </label>
+          </div>
+        } @else {
+          @if (videoState.duration() > 0) {
+            <div class="info-tit">
+              <h3 class="tit-page">{{ isEmpty(liveTitle()) ? '&nbsp;' : liveTitle() }}</h3>
+            </div>
+          }
+        }
+      </div>
+
+      @if (!isEmpty(videoSrc())) {
+        <div class="group_player">
+          <preview-video [src]="videoSrc()"></preview-video>
+        </div>
+      }
+
+      @if (videoState.duration() > 0) {
+        <div class="group_time">
+          <time-display
+            [formControl]="currentTimeSec"
+            [durationSec]="videoState.duration()"
+            [playableSections]="videoState.playableSections()"
+            (focusTimeDisplay)="onReqeustVideoPause()"
+            (focusoutTimeDisplay)="onRequestRestoreVideoState()"
+          ></time-display>
+
+          <div class="controls_right">
+            @if (supportCutting()) {
+              <button type="button" class="btn_split" (click)="onClickSplitBtn()">
+                <span class="ico_klive ico_clip"></span>자르기
+              </button>
+            }
+
+            <div class="pps_group">
+              @for (pps of PIXEL_PER_SECOND_OPTIONS; track pps) {
+                <button
+                  type="button"
+                  class="btn_pps"
+                  [class.on]="videoState.pixelPerSecond() === pps"
+                  (click)="onChangePixelPerSecond(pps)"
+                >
+                  {{ pps }}x
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      <lib-timeline
+        *ngIf="videoState.duration() > 0"
+        [sidePadding]="SIDE_PADDING"
+        [isFirstEnter]="isFirstEnter()"
+        [timelineConfig]="{
+          hasWall: true,
+          header: { width: 1198, height: 31 },
+          scroll: { width: 1198 },
+          thumbnailRail: { topPadding: 36, height: 125, preloadPixelPerSecond: 4 },
+          slider: {
+            active: true,
+          },
+        }"
+        [playheadPositionOffset]="1"
+        [sliderPositionOffset]="1"
+        [labelConfig]="{
+          useLabelRail: true,
+          contents: labelContents(),
+        }"
+      >
+      </lib-timeline>
+    </div>
+  </div>
+</div>

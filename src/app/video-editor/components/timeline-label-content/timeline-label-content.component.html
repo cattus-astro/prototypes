@@ -1,0 +1,10 @@
+<div
+  class="timeline-label-content"
+  (pointerleave)="onLeaveCanvas($event)"
+  (pointerenter)="recalcCursor($event)"
+  (pointermove)="recalcCursor($event)"
+  (pointerdown)="onPointerDown($event)"
+  #wrapper
+>
+  <canvas id="timeline-label-content-rail" #labelRail></canvas>
+</div>
