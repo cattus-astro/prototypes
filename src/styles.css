@@ -278,8 +278,7 @@ button {
   overflow: hidden;
   font-size: 0;
   line-height: 0;
-  background: url('https://st.kakaocdn.net/commerce_ui/assets/kakaoshoplive-admin-2022/live/ico_klive_260324.png')
-    no-repeat 0 0;
+  background: url('/icons/ico_klive.png') no-repeat 0 0;
   background-size: 1024px 1024px;
   text-indent: -9999px;
   vertical-align: top;
@@ -580,10 +579,7 @@ button {
   bottom: 0;
   z-index: 10;
   margin-left: -6px;
-  cursor:
-    url('https://st.kakaocdn.net/commerce_ui/assets/kakaoshoplive-admin-2022/live/cursor_current.svg')
-      12 12,
-    auto;
+  cursor: url('/icons/cursor_current.svg') 12 12, auto;
 }
 
 .group_timeline .bar_current .ico_current {
@@ -662,20 +658,14 @@ button {
   left: 0;
   margin: -4px 0 0 -4px;
   border-radius: 8px 0 0 8px;
-  cursor:
-    url('https://st.kakaocdn.net/commerce_ui/assets/kakaoshoplive-admin-2022/live/cursor_right.svg')
-      11 11,
-    auto;
+  cursor: url('/icons/cursor_right.svg') 11 11, auto;
 }
 
 .group_timeline .handle_right {
   right: 0;
   margin: -4px -4px 0 0;
   border-radius: 0 8px 8px 0;
-  cursor:
-    url('https://st.kakaocdn.net/commerce_ui/assets/kakaoshoplive-admin-2022/live/cursor_left.svg')
-      11 11,
-    auto;
+  cursor: url('/icons/cursor_left.svg') 11 11, auto;
 }
 
 .handle_left > .txt_time,

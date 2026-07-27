@@ -5,13 +5,13 @@
   mediaKeyboardController
 >
   <div class="content-article">
-    <h2 class="screen_out">라이브 영상 편집</h2>
+    <h2 class="screen_out">Live video editing</h2>
     <div class="cont-section padding-top-zero">
       <div class="group_title">
         @if (isEmpty(videoSrc())) {
           <div class="info-tit">
             <label class="btn-upload">
-              <span>영상 파일 선택</span>
+              <span>Select video file</span>
               <input type="file" accept="video/*" (change)="onFileSelected($event)" />
             </label>
           </div>
@@ -43,7 +43,7 @@
           <div class="controls_right">
             @if (supportCutting()) {
               <button type="button" class="btn_split" (click)="onClickSplitBtn()">
-                <span class="ico_klive ico_clip"></span>자르기
+                <span class="ico_klive ico_clip"></span>Cut
               </button>
             }
 

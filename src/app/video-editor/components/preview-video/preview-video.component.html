@@ -1,25 +1,25 @@
-<strong class="screen_out">라이브 영상</strong>
+<strong class="screen_out">Live video</strong>
 <div class="area_player">
   <video style="width: 283px; height: 502px" #video></video>
   <ng-content #label></ng-content>
 </div>
 <div *ngIf="duration > 0" class="video_control">
-  <strong class="screen_out">영상 제어</strong>
+  <strong class="screen_out">Video control</strong>
   <div class="area_control">
     <button type="button" class="btn_play" [class.on]="!paused" (click)="onClickPlayBtn()">
-      <span class="ico_klive ico_play">{{ paused ? '재생' : '정지' }}</span>
+      <span class="ico_klive ico_play">{{ paused ? 'Play' : 'Pause' }}</span>
     </button>
     <button type="button" class="btn_back" (click)="onClick10SecsJump(-10)">
-      <span class="ico_klive ico_back">10초 뒤로 이동</span>
+      <span class="ico_klive ico_back">Skip back 10 seconds</span>
     </button>
     <button type="button" class="btn_forward" (click)="onClick10SecsJump(10)">
-      <span class="ico_klive ico_forward">10초 앞으로 이동</span>
+      <span class="ico_klive ico_forward">Skip forward 10 seconds</span>
     </button>
     <button type="button" class="btn_mute" [class.on]="!muted" (click)="toggleMuted()">
-      <span class="ico_klive ico_mute">{{ muted ? '음소거 해제' : '음소거' }}</span>
+      <span class="ico_klive ico_mute">{{ muted ? 'Unmute' : 'Mute' }}</span>
     </button>
   </div>
-  <strong class="screen_out">영상 재생 위치</strong>
+  <strong class="screen_out">Video playback position</strong>
   <div class="area_seeking">
     <div class="seeking_bar" (mousedown)="onMouseDownSeekingBar($event)" #seekingBar>
       <div class="bar_seeking" [ngStyle]="{width: progressWidth()}">

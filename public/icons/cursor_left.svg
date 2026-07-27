@@ -1,0 +1,22 @@
+<svg width="22" height="22" viewBox="0 0 66 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_8149_3737)">
+<mask id="path-1-outside-1_8149_3737" maskUnits="userSpaceOnUse" x="2" y="7.19922" width="62" height="52" fill="black">
+<rect fill="white" x="2" y="7.19922" width="62" height="52"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M27.5 12.1992L5 32.9838L27.5 53.7684V38.9838H62V26.9838H27.5V12.1992Z"/>
+</mask>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M27.5 12.1992L5 32.9838L27.5 53.7684V38.9838H62V26.9838H27.5V12.1992Z" fill="black"/>
+<path d="M5 32.9838L3.6429 31.5147L2.05254 32.9838L3.6429 34.4529L5 32.9838ZM27.5 12.1992H29.5V7.62895L26.1429 10.7301L27.5 12.1992ZM27.5 53.7684L26.1429 55.2375L29.5 58.3387V53.7684H27.5ZM27.5 38.9838V36.9838H25.5V38.9838H27.5ZM62 38.9838V40.9838H64V38.9838H62ZM62 26.9838H64V24.9838H62V26.9838ZM27.5 26.9838H25.5V28.9838H27.5V26.9838ZM6.3571 34.4529L28.8571 13.6683L26.1429 10.7301L3.6429 31.5147L6.3571 34.4529ZM28.8571 52.2993L6.3571 31.5147L3.6429 34.4529L26.1429 55.2375L28.8571 52.2993ZM25.5 38.9838V53.7684H29.5V38.9838H25.5ZM62 36.9838H27.5V40.9838H62V36.9838ZM60 26.9838V38.9838H64V26.9838H60ZM27.5 28.9838H62V24.9838H27.5V28.9838ZM25.5 12.1992V26.9838H29.5V12.1992H25.5Z" fill="white" mask="url(#path-1-outside-1_8149_3737)"/>
+</g>
+<defs>
+<filter id="filter0_d_8149_3737" x="0.0524902" y="7.62891" width="65.9475" height="54.71" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="1"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_8149_3737"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_8149_3737" result="shape"/>
+</filter>
+</defs>
+</svg>

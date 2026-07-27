@@ -32,7 +32,7 @@ export class PlayheadComponent implements OnDestroy {
 
   protected headPosition = signal(0);
   protected isMouseDown = signal(false);
-  protected readonly CURSOR_STYLE = `url(https://st.kakaocdn.net/commerce_ui/assets/kakaoshoplive-admin-2022/live/cursor_current.svg) 12 12, auto`;
+  protected readonly CURSOR_STYLE = `url(/icons/cursor_current.svg) 12 12, auto`;
   protected cursor = signal(this.CURSOR_STYLE);
   pixelPerSecond = input.required<number>();
   protected timeGuidePosition = computed(
@@ -121,7 +121,7 @@ export class PlayheadComponent implements OnDestroy {
   private effectCursorType(): void {
     effect(
       () => {
-        const cursorSVGPrefix = 'https://st.kakaocdn.net/commerce_ui/assets/kakaoshoplive-admin-2022/live/cursor_';
+        const cursorSVGPrefix = '/icons/cursor_';
 
         this.cursor.set(
           this.currentSliderType() === 'left'

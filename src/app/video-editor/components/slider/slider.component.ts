@@ -75,7 +75,7 @@ export class SliderComponent implements OnDestroy {
     this.shiftX = event.clientX - (event.target as HTMLElement).getBoundingClientRect().left;
 
     setCursor(
-      `url(https://st.kakaocdn.net/commerce_ui/assets/kakaoshoplive-admin-2022/live/cursor_${handleType === 'left' ? 'right' : 'left'}.svg) 11 11, auto`
+      `url(/icons/cursor_${handleType === 'left' ? 'right' : 'left'}.svg) 11 11, auto`
     );
 
     this.currentSliderType.set(handleType);

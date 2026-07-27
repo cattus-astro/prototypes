@@ -44,8 +44,8 @@ export class PwVideoEditorComponent {
     }
 
     return [
-      { from: Math.floor(duration * 0.1), to: Math.floor(duration * 0.25), text: '구간 A' },
-      { from: Math.floor(duration * 0.6), to: Math.floor(duration * 0.75), text: '구간 B' },
+      { from: Math.floor(duration * 0.1), to: Math.floor(duration * 0.25), text: 'Section A' },
+      { from: Math.floor(duration * 0.6), to: Math.floor(duration * 0.75), text: 'Section B' },
     ];
   });
 
@@ -76,7 +76,7 @@ export class PwVideoEditorComponent {
     this.validateVideoAspectRatio(blobUrl).then((isValid) => {
       if (!isValid) {
         URL.revokeObjectURL(blobUrl);
-        window.alert('9:16 비율의 세로 영상만 업로드할 수 있습니다.');
+        window.alert('Only 9:16 portrait videos can be uploaded.');
         input.value = '';
 
         return;
