@@ -3,13 +3,13 @@ import { Component, computed, effect, HostBinding, signal } from '@angular/core'
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { isEmpty, isNil } from 'lodash-es';
+import { MediaKeyboardControllerDirective } from '../../directives/media-keyboard-controller/media-keyboard-controller.directive';
 import { VideoEventService } from '../../services/video-event.service';
 import { VideoStateService } from '../../services/video-state.service';
 import { TimelineLabelContent } from '../../video-editor.types';
 import { PreviewVideoComponent } from '../preview-video/preview-video.component';
 import { TimeDisplayComponent } from '../time-display/time-display.component';
 import { TimelineComponent } from '../timeline/timeline.component';
-import { MediaKeyboardControllerDirective } from '../../directives/media-keyboard-controller/media-keyboard-controller.directive';
 
 @UntilDestroy()
 @Component({
@@ -31,8 +31,10 @@ export class PwVideoEditorComponent {
   @HostBinding('class')
   cssClass = 'video_edit';
 
-  protected videoSrc = signal('');
-  protected liveTitle = signal('');
+  protected readonly SAMPLE_VIDEO_SRC = '/videos/sample.mp4';
+
+  protected videoSrc = signal(this.SAMPLE_VIDEO_SRC);
+  protected liveTitle = signal('Sample video');
   protected isFirstEnter = signal(true);
   protected currentTimeSec = new FormControl<number>(0, { nonNullable: true });
   protected supportCutting = signal(true);
@@ -73,25 +75,30 @@ export class PwVideoEditorComponent {
 
     const blobUrl = URL.createObjectURL(file);
 
-    this.validateVideoAspectRatio(blobUrl).then((isValid) => {
-      if (!isValid) {
+    this.validateVideoAspectRatio(blobUrl).then(({ ratio, duration }) => {
+      if (!ratio || !duration) {
         URL.revokeObjectURL(blobUrl);
-        window.alert('Only 9:16 portrait videos can be uploaded.');
+        window.alert(
+          !ratio
+            ? 'Only 9:16 portrait videos can be uploaded.'
+            : 'Video duration must be greater than 300 seconds.',
+        );
         input.value = '';
 
         return;
       }
 
-      if (!isEmpty(this.videoSrc())) {
+      if (this.videoSrc().startsWith('blob:')) {
         URL.revokeObjectURL(this.videoSrc());
       }
 
+      this.videoEventService.resetForNewVideo();
       this.videoSrc.set(blobUrl);
       this.liveTitle.set(file.name);
     });
   }
 
-  private validateVideoAspectRatio(url: string): Promise<boolean> {
+  private validateVideoAspectRatio(url: string): Promise<{ ratio: boolean; duration: boolean }> {
     return new Promise((resolve) => {
       const video = document.createElement('video');
 
@@ -102,10 +109,12 @@ export class PwVideoEditorComponent {
         const targetRatio = 9 / 16;
         const tolerance = 0.05;
 
-        resolve(Math.abs(ratio - targetRatio) <= tolerance);
+        const duration = video.duration;
+
+        resolve({ ratio: Math.abs(ratio - targetRatio) <= tolerance, duration: duration > 300 });
       });
 
-      video.addEventListener('error', () => resolve(false));
+      video.addEventListener('error', () => resolve({ ratio: false, duration: false }));
       video.src = url;
     });
   }

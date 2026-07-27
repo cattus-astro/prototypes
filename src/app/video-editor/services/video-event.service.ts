@@ -50,6 +50,20 @@ export class VideoEventService implements OnDestroy {
     this.toggleVideoPlayState$$.complete();
   }
 
+  resetForNewVideo(): void {
+    untracked(() => {
+      this.state.initializeState({
+        duration: 0,
+        playableSections: [],
+        savedPlayableSections: [],
+        currentTimeSec: 0,
+        isUserInteracting: false,
+        isPreviewMode: false,
+        seekingVideoUrl: '',
+      });
+    });
+  }
+
   loadedDuration(duration: number): void {
     untracked(() => {
       this.state.updateState('duration', duration);

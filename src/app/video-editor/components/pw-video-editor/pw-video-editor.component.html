@@ -8,20 +8,16 @@
     <h2 class="screen_out">Live video editing</h2>
     <div class="cont-section padding-top-zero">
       <div class="group_title">
-        @if (isEmpty(videoSrc())) {
-          <div class="info-tit">
-            <label class="btn-upload">
-              <span>Select video file</span>
-              <input type="file" accept="video/*" (change)="onFileSelected($event)" />
-            </label>
-          </div>
-        } @else {
-          @if (videoState.duration() > 0) {
-            <div class="info-tit">
-              <h3 class="tit-page">{{ isEmpty(liveTitle()) ? '&nbsp;' : liveTitle() }}</h3>
-            </div>
+        <div class="info-tit">
+          @if (!isEmpty(videoSrc()) && videoState.duration() > 0) {
+            <h3 class="tit-page">{{ isEmpty(liveTitle()) ? '&nbsp;' : liveTitle() }}</h3>
           }
-        }
+
+          <label class="btn-upload">
+            <span>{{ isEmpty(videoSrc()) ? 'Select video file' : 'Change video file' }}</span>
+            <input type="file" accept="video/*" (change)="onFileSelected($event)" />
+          </label>
+        </div>
       </div>
 
       @if (!isEmpty(videoSrc())) {
