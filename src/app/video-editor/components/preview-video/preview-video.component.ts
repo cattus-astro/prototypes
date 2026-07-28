@@ -51,6 +51,8 @@ export class PreviewVideoComponent implements AfterViewInit, OnDestroy {
     type: 'play' | 'pause' | 'mute' | 'unmute' | 'jump-next' | 'jump-prev';
   }>();
 
+  loadError = output<void>();
+
   protected progress = signal(0);
   protected progressWidth = computed(() => `${this.progress()}%`);
 
@@ -86,6 +88,7 @@ export class PreviewVideoComponent implements AfterViewInit, OnDestroy {
     if (videoEl) {
       videoEl.removeEventListener('timeupdate', this.onTimeUpdate);
       videoEl.removeEventListener('loadedmetadata', this.onLoadedMetadata);
+      videoEl.removeEventListener('error', this.onVideoError);
     }
 
     this.videoEventSubscriptions.forEach(subscription => subscription.unsubscribe());
@@ -217,10 +220,12 @@ export class PreviewVideoComponent implements AfterViewInit, OnDestroy {
     // 기존 리스너 제거 (src 변경 시 재등록을 위해)
     videoEl.removeEventListener('timeupdate', this.onTimeUpdate);
     videoEl.removeEventListener('loadedmetadata', this.onLoadedMetadata);
+    videoEl.removeEventListener('error', this.onVideoError);
 
     // loadedmetadata만 먼저 등록. timeupdate는 onLoadedMetadata 내에서 등록한다.
     // loadedDuration() → playableSections 초기화가 완료된 후에만 timeupdate가 처리된다.
     videoEl.addEventListener('loadedmetadata', this.onLoadedMetadata);
+    videoEl.addEventListener('error', this.onVideoError);
 
     videoEl.src = this.src();
     videoEl.muted = true;
@@ -287,6 +292,10 @@ export class PreviewVideoComponent implements AfterViewInit, OnDestroy {
     if (videoEl) {
       videoEl.addEventListener('timeupdate', this.onTimeUpdate);
     }
+  };
+
+  private onVideoError = (): void => {
+    this.loadError.emit();
   };
 
   private progressToTimeSec(progress: number): number {

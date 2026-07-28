@@ -36,6 +36,8 @@ export class PwVideoEditorComponent {
   protected videoSrc = signal(this.SAMPLE_VIDEO_SRC);
   protected liveTitle = signal('Sample video');
   protected isFirstEnter = signal(true);
+  protected videoLoadFailed = signal(false);
+  protected isVideoReady = computed(() => this.videoState.duration() > 0);
   protected currentTimeSec = new FormControl<number>(0, { nonNullable: true });
   protected supportCutting = signal(true);
   protected labelContents = computed<TimelineLabelContent[]>(() => {
@@ -93,9 +95,14 @@ export class PwVideoEditorComponent {
       }
 
       this.videoEventService.resetForNewVideo();
+      this.videoLoadFailed.set(false);
       this.videoSrc.set(blobUrl);
       this.liveTitle.set(file.name);
     });
+  }
+
+  protected onVideoLoadError(): void {
+    this.videoLoadFailed.set(true);
   }
 
   private validateVideoAspectRatio(url: string): Promise<{ ratio: boolean; duration: boolean }> {

@@ -4,6 +4,19 @@
   [playableSections]="videoState.playableSections()"
   mediaKeyboardController
 >
+  @if (!isEmpty(videoSrc()) && !isVideoReady() && !videoLoadFailed()) {
+    <div class="video-loading-overlay" role="status" aria-live="polite">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <span>Loading video…</span>
+    </div>
+  }
+
+  @if (videoLoadFailed()) {
+    <div class="video-loading-overlay" role="alert">
+      <span>Couldn't load the video. Please try uploading another file.</span>
+    </div>
+  }
+
   <div class="content-article">
     <h2 class="screen_out">Live video editing</h2>
     <div class="cont-section padding-top-zero">
@@ -22,7 +35,7 @@
 
       @if (!isEmpty(videoSrc())) {
         <div class="group_player">
-          <preview-video [src]="videoSrc()"></preview-video>
+          <preview-video [src]="videoSrc()" (loadError)="onVideoLoadError()"></preview-video>
         </div>
       }
 
