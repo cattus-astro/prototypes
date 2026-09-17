@@ -1,59 +1,30 @@
-# Playground
+# Video Timeline Editor (Canvas Prototype)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+A prototype editing tool for trimming the start/end of live-stream replay videos. Since long recordings (1-2 hours) need to be scrubbed at second-level precision, the entire timeline — thumbnails, tick marks, and handles — is rendered with **Canvas-based virtual scrolling** instead of DOM elements.
 
-## Development server
+**[Live demo](https://prototypes-rust-two.vercel.app/editor)** · **[Write-up: building a video timeline with Canvas](https://blog-cattus.hashnode.dev/canvas-video-editor-en)**
 
-To start a local development server, run:
+## What this project covers
 
-```bash
-ng serve
-```
+- **Canvas virtual-scroll timeline**: Renders hundreds to thousands of thumbnails and tick marks on Canvas instead of the DOM, repainting on `wheel` events by recalculating scroll coordinates rather than relying on native DOM scrolling — solving the reflow cost of a long, densely-populated timeline.
+- **DOM interaction elements over Canvas**: The playhead and slider handles are real HTML elements (for simpler event handling), layered so they visually blend seamlessly with the Canvas-drawn background as a single surface.
+- **Coordinate-to-time conversion**: Custom math to convert mouse drag coordinates, scrolled base coordinates, and slider handle position/width into precise second-level timestamps.
+- **Playable range handling**: Computes intersections/differences across multiple trimmed ranges so only the edited sections are playable, automatically jumping to the next playable range when playback exits the current one.
+- **Video state synchronization**: Handles real-world edge cases from syncing UI state with video decoding — timing issues around `timeupdate`/`seeked` events, and `currentTime` resets near `duration`.
+- **Keyboard and input controls**: Fine-grained interactions including a time display with separate, validated hour/minute/second inputs, a numeric stepper, and media keyboard controls.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech stack
 
-## Code scaffolding
+- Angular 21 (Standalone Components, Signals)
+- TypeScript
+- Canvas API
+- Vitest (unit tests)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Running locally
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Open `http://localhost:4200/editor`.
